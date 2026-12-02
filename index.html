@@ -821,9 +821,9 @@
 
         // Извикване на Gemini API с exponential backoff и резервен генератор
         async function fetchHeroResponse(hero, messagesInCurrentChat) {
-            const apiKey = "AQ.Ab8RN6JQUXEjYq2fyG9fQWkTTOT68eQlDz8_8Rpo4PZzHf5k9A";
-            const model = "gemini-2.5-flash";
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+            const apiKey = "";
+            const model = "gemini-3-flash-preview";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
             const instruction = `${hero.systemPrompt}
 
@@ -858,8 +858,7 @@
 
                     const res = await fetch(url, {
                         method: 'POST',
-                     headers: { 'Content-Type': 'application/json', 'X-goog-api-key': apiKey },
-
+                        headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload),
                         signal: controller.signal
                     });
@@ -882,8 +881,7 @@
                     if (attempt < delays.length) {
                         await new Promise((r) => setTimeout(r, delays[attempt]));
                     } else {
-                        return "Error: " + (err?.message || err);
-
+                        return buildFallbackReply(hero, lastUserMessage);
                     }
                 }
             }
