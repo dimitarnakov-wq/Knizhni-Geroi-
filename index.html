@@ -881,7 +881,8 @@
                     if (attempt < delays.length) {
                         await new Promise((r) => setTimeout(r, delays[attempt]));
                     } else {
-                        return buildFallbackReply(hero, lastUserMessage);
+                        return "Error: " + (err?.message || err);
+
                     }
                 }
             }
