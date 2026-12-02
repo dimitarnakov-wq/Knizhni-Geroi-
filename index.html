@@ -823,7 +823,7 @@
         async function fetchHeroResponse(hero, messagesInCurrentChat) {
             const apiKey = "AQ.Ab8RN6JQUXEjYq2fyG9fQWkTTOT68eQlDz8_8Rpo4PZzHf5k9A";
             const model = "gemini-2.5-flash";
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
             const instruction = `${hero.systemPrompt}
 
@@ -858,7 +858,8 @@
 
                     const res = await fetch(url, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: headers: { 'Content-Type': 'application/json', 'X-goog-api-key': apiKey },
+
                         body: JSON.stringify(payload),
                         signal: controller.signal
                     });
